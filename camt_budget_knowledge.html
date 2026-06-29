@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คลังความรู้ การบริหารจัดการงบประมาณ มช. — CAMT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: #f7f6f2;
+    color: #1c1c1a;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  .header {
+    background: #fff;
+    border: 1px solid #e4e2db;
+    border-radius: 14px;
+    padding: 2rem 2rem 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .badge {
+    display: inline-block;
+    background: #eaf1fb;
+    color: #185fa5;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 0.875rem;
+    letter-spacing: 0.03em;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1c1c1a;
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+  }
+  .header .meta {
+    font-size: 13px;
+    color: #888780;
+  }
+  .header .meta span { color: #185fa5; font-weight: 600; }
+
+  /* Sections */
+  .section { margin-bottom: 1.25rem; }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.875rem 1.25rem;
+    background: #fff;
+    border: 1px solid #e4e2db;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .sec-head:hover { background: #f7f6f2; }
+  .sec-head.open {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-color: transparent;
+  }
+
+  .sec-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .ic-blue  { background: #eaf1fb; color: #185fa5; }
+  .ic-teal  { background: #e1f5ee; color: #0f6e56; }
+  .ic-amber { background: #faeeda; color: #854f0b; }
+  .ic-red   { background: #fcebeb; color: #a32d2d; }
+  .ic-purple{ background: #eeedfe; color: #534ab7; }
+
+  .sec-label {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1c1c1a;
+    flex: 1;
+  }
+  .sec-count { font-size: 12px; color: #888780; margin-right: 6px; }
+  .chevron { font-size: 13px; color: #888780; transition: transform 0.2s; }
+  .sec-head.open .chevron { transform: rotate(180deg); }
+
+  .sec-body {
+    display: none;
+    border: 1px solid #e4e2db;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    background: #fefefe;
+    overflow: hidden;
+  }
+  .sec-body.open { display: block; }
+
+  .item {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #f0ede6;
+  }
+  .item:last-child { border-bottom: none; }
+
+  .item-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1c1c1a;
+    margin-bottom: 5px;
+  }
+  .item-body {
+    font-size: 13px;
+    color: #5f5e5a;
+    line-height: 1.65;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .tag-info   { background: #eaf1fb; color: #185fa5; }
+  .tag-ok     { background: #e1f5ee; color: #0f6e56; }
+  .tag-warn   { background: #faeeda; color: #854f0b; }
+  .tag-danger { background: #fcebeb; color: #a32d2d; }
+
+  .alert-box {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 9px 12px;
+    background: #faeeda;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  .alert-box .icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .alert-box p { font-size: 12.5px; color: #633806; line-height: 1.55; }
+
+  /* Footer */
+  .footer {
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #e4e2db;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    font-size: 12.5px;
+    color: #888780;
+  }
+  .footer span { color: #444441; font-weight: 600; }
+
+  @media print {
+    body { background: #fff; }
+    .page { padding: 1.5rem; }
+    .sec-body { display: block !important; }
+    .sec-head { cursor: default; }
+    .chevron { display: none; }
+    .sec-head.open, .sec-head { border-radius: 12px 12px 0 0; border-bottom: none; }
+    .sec-body { border-radius: 0 0 12px 12px; border-top: 1px solid #e4e2db; }
+    .section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="badge">คลังความรู้ มช. · CAMT</div>
+    <h1>การบริหารจัดการงบประมาณและยุทธศาสตร์<br>มหาวิทยาลัยเชียงใหม่</h1>
+    <p class="meta">รวบรวมและจัดทำโดย <span>น้ำมนต์ ผกามาศ</span> · เพื่อผู้ปฏิบัติงาน CAMT</p>
+  </div>
+
+  <!-- หมวด 1 -->
+  <div class="section">
+    <div class="sec-head" onclick="toggle(this)">
+      <div class="sec-icon ic-blue">🗺</div>
+      <span class="sec-label">หมวด 1 — ทิศทางและยุทธศาสตร์มหาวิทยาลัย</span>
+      <span class="sec-count">3 รายการ</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="item-title">แผนพัฒนาการศึกษา ระยะที่ 13 (พ.ศ. 2566–2570)</div>
+        <div class="item-body">มุ่งเน้น Operation Support และ Resource Support เพื่อขับเคลื่อนยุทธศาสตร์สู่ความเป็นเลิศและยั่งยืน มีการปรับเปลี่ยนจาก 13 Agenda เป็น <strong>5 แผนปฏิบัติการ (AP1–AP5)</strong> เพื่อเพิ่มประสิทธิภาพ</div>
+      </div>
+      <div class="item">
+        <div class="item-title">5 แผนปฏิบัติการหลัก (Action Plan)</div>
+        <div class="item-body">
+          <span class="tag tag-info">AP1</span> วิจัยเพื่อการพัฒนาที่ยั่งยืน<br>
+          <span class="tag tag-info">AP2</span> สร้างต้นแบบนวัตกรรม<br>
+          <span class="tag tag-info">AP3</span> นำงานวิจัยใช้ประโยชน์เชิงสังคมและพาณิชย์<br>
+          <span class="tag tag-info">AP4</span> ผลิตกำลังคนตอบสนองอนาคต<br>
+          <span class="tag tag-info">AP5</span> จัดการศึกษาสำหรับคนทุกช่วงวัย
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-title">ระบบ OnePlanning</div>
+        <div class="item-body">ระบบกลางสำหรับจัดทำคำของบประมาณ จัดคนลงแผนงาน อนุมัติโครงการ และรายงานผล — ทุกกระบวนการต้องผ่านระบบนี้</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- หมวด 2 -->
+  <div class="section">
+    <div class="sec-head" onclick="toggle(this)">
+      <div class="sec-icon ic-teal">💰</div>
+      <span class="sec-label">หมวด 2 — หลักเกณฑ์การจัดทำงบประมาณ</span>
+      <span class="sec-count">3 รายการ</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="item-title">การประมาณการรายรับ</div>
+        <div class="item-body">ส่วนงานต้องวางแผนรายได้จาก: ค่าธรรมเนียมการศึกษา · เงินบริการวิชาการ · เงินอุดหนุนรัฐบาล · เงินรายได้จากการบริหารทรัพย์สิน</div>
+      </div>
+      <div class="item">
+        <div class="item-title">การใช้เงินสะสม</div>
+        <div class="item-body">ใช้ได้ <strong>ไม่เกิน 40%</strong> ของเงินสะสมสิ้นปีที่ผ่านมา วัตถุประสงค์: งบลงทุน · พัฒนาการเรียนการสอน · พัฒนาบุคลากร · สนับสนุนยุทธศาสตร์</div>
+      </div>
+      <div class="item">
+        <div class="item-title">ประเภทงบประมาณรายจ่าย 5 ประเภท</div>
+        <div class="item-body">
+          <span class="tag tag-info">1</span> งบบุคลากร &nbsp;
+          <span class="tag tag-info">2</span> งบดำเนินงาน &nbsp;
+          <span class="tag tag-info">3</span> งบลงทุน<br>
+          <span class="tag tag-info">4</span> งบเงินอุดหนุน &nbsp;
+          <span class="tag tag-info">5</span> งบรายจ่ายอื่น
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- หมวด 3 -->
+  <div class="section">
+    <div class="sec-head" onclick="toggle(this)">
+      <div class="sec-icon ic-amber">🏗</div>
+      <span class="sec-label">หมวด 3 — งบลงทุน (ครุภัณฑ์ / ที่ดิน / สิ่งก่อสร้าง)</span>
+      <span class="sec-count">5 รายการ</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="item-title">กฎหมายที่เกี่ยวข้อง</div>
+        <div class="item-body">ต้องปฏิบัติตาม <strong>พ.ร.บ. การจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560</strong> อย่างเคร่งครัด</div>
+      </div>
+      <div class="item">
+        <div class="item-title">การจัดซื้อครุภัณฑ์ — เอกสารที่ต้องเตรียม</div>
+        <div class="item-body">
+          <span class="tag tag-ok">1</span> Specification รายละเอียดคุณลักษณะ<br>
+          <span class="tag tag-ok">2</span> ใบเสนอราคา 3 แห่ง<br>
+          <span class="tag tag-ok">3</span> ร่างขอบเขตงาน (TOR) พร้อมดำเนินการ<br>
+          ตั้งงบภายใต้ <em>"กองทุนสินทรัพย์ถาวร หมวดงบลงทุน ค่าครุภัณฑ์"</em> เท่านั้น
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-title">ครุภัณฑ์ที่ไม่ควรขอจากงบประมาณแผ่นดิน</div>
+        <div class="item-body">ราคาต่อหน่วย &lt; 20,000 บาท · ครุภัณฑ์สำนักงาน (ยกเว้นตึกใหม่) · ครุภัณฑ์เพื่องานวิจัย/บัณฑิตศึกษา · รถยนต์ · ลิฟต์</div>
+      </div>
+      <div class="item">
+        <div class="item-title">วงเงินสูง (เกิน 50 ล้านบาท)</div>
+        <div class="item-body">ส่วนงานต้องสมทบเงินรายได้ของตนเอง <strong>60%</strong> ของวงเงินรวม + ทำข้อมูลชี้แจงความสอดคล้องกับ 10 อุตสาหกรรมเป้าหมาย (กระทรวง อว.)</div>
+      </div>
+      <div class="item">
+        <div class="item-title">⚠ เงื่อนไขการถูกดึงงบกลับ</div>
+        <div class="item-body">
+          หากตั้งงบประมาณแล้ว <strong>ไม่ดำเนินกระบวนการพัสดุภายใน 6 เดือน</strong> → มหาวิทยาลัยยกเลิกรายการอัตโนมัติและดึงเงินกลับส่วนกลาง
+          <div class="alert-box">
+            <span class="icon">⏰</span>
+            <p>ต้องเร่งดำเนินการทันทีที่ได้รับจัดสรรงบ อย่าปล่อยให้ครบ 6 เดือน</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- หมวด 4 -->
+  <div class="section">
+    <div class="sec-head" onclick="toggle(this)">
+      <div class="sec-icon ic-red">📄</div>
+      <span class="sec-label">หมวด 4 — การลงนามสัญญาและก่อหนี้ผูกพัน</span>
+      <span class="sec-count">3 รายการ</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="item-title">ครุภัณฑ์ ≤ 2 ล้านบาท</div>
+        <div class="item-body">ลงนามสัญญา <strong>ภายใน 1 เดือน</strong> + เบิกจ่ายให้เสร็จ <strong>ภายใน 3 เดือน</strong> หลังได้รับจัดสรร</div>
+      </div>
+      <div class="item">
+        <div class="item-title">งบรายจ่ายปีเดียว (ทั่วไป)</div>
+        <div class="item-body">ลงนามสัญญา <strong>ภายใน 3 เดือน</strong> หลังได้รับจัดสรรงบประมาณ</div>
+      </div>
+      <div class="item">
+        <div class="item-title">งบผูกพันข้ามปีงบประมาณ</div>
+        <div class="item-body">ลงนามสัญญา <strong>ภายใน 3 เดือน</strong> หลังได้รับจัดสรร · ปีแรกต้องขอตั้งงบ <strong>≥ 20%</strong> ของวงเงินรวม</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- หมวด 5 -->
+  <div class="section">
+    <div class="sec-head" onclick="toggle(this)">
+      <div class="sec-icon ic-purple">📈</div>
+      <span class="sec-label">หมวด 5 — การติดตาม รายงาน และการประเมินผล</span>
+      <span class="sec-count">3 รายการ</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="item">
+        <div class="item-title">การรายงานผลรายเดือน</div>
+        <div class="item-body">รายงานผลการจัดซื้อจัดจ้างและความก้าวหน้าผ่านระบบ OnePlanning <strong>ภายในวันที่ 5 ของเดือนถัดไป</strong></div>
+      </div>
+      <div class="item">
+        <div class="item-title">กรณีดำเนินงานไม่เป็นไปตามแผน</div>
+        <div class="item-body">ต้องชี้แจงเหตุผลต่อมหาวิทยาลัย · หากเป็นเหตุสุดวิสัย อาจขอขยายเวลาหรืออาจถูกสั่งโอนงบประมาณคืน (พิจารณาตามมูลค่าโครงการ)</div>
+      </div>
+      <div class="item">
+        <div class="item-title">การขอกันเงินเหลื่อมปี</div>
+        <div class="item-body">ยื่นขอผ่านระบบ OnePlanning → กองคลัง + กองแผนงานตรวจสอบ → เสนออธิการบดีอนุมัติ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span style="font-size:16px">ℹ️</span>
+    <p>คลิกที่หมวดหมู่เพื่อดูรายละเอียด · จัดทำโดย <span>น้ำมนต์ ผกามาศ</span> · อ้างอิงจากการฝึกปฏิบัติด้านงบประมาณ CAMT</p>
+  </div>
+
+</div>
+<script>
+function toggle(head) {
+  var body = head.nextElementSibling;
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  head.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
